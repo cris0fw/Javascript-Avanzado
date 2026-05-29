@@ -576,4 +576,51 @@ const post = [
 export default post;
 ```
 
+### LocalStorage
+
+Permite guardar datos en el navegador los datos persisten almacenados entre de las diferentes sesiones de navegacion.
+Localstorage es similar a session storage. La unica diferencia es que, mientras los datos almacenados en localStorage no tienen fecha de expiracion, **los datos almacenados de session storage son eliminados** cuando finaliza la session del navegador lo cual ocurre cuando se cierra la pagina las claves y los valores son siempre cadenas de texto.
+
+```js
+//Establezco en localstorage un valor
+localStorage.setItem("cadenaTexto", "aca se guarda en cadena de texto");
+
+//Obtengo el valor
+localStorage.getItem("cadenaTexto");
+
+//Eliminamos el valor de localStorage
+localStorage.remove("cadenaTexto");
+
+//Destruimos todo lo que esta guardado en localStorage
+localStorage.clear();
+```
+
+### JSON.stringify() y JSON.parse()
+
+**JSON.stringigy()** El metodo JSON.stringify() convierte un objeto o valor de javascript en una cadena de texto JSON
+**JSON.parse()** El metodo JSON.parse() analiza una cadena de texto como JSON
+
+```js
+const frutas = [
+  {
+    name: "Manzana",
+    color: "Roja",
+    price: 1.5,
+  },
+  {
+    name: "Banana",
+    color: "Amarilla",
+    price: 0.5,
+  },
+  {
+    name: "Naranja",
+    color: "Naranja",
+    price: 0.8,
+  },
+];
+
+localStorage.setItem("frutas", JSON.stringify(frutas));
+const obtenerFrutas = JSON.parse(localStorage.getItem("frutas"));
+```
+
 ---

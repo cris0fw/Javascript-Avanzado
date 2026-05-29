@@ -4,8 +4,107 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Conceptos avanzados</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
   </head>
   <body>
+    <main>
+      <div class="container-buscar">
+        <h1>Peliculas</h1>
+
+        <form action="" id="formBuscar" class="form-buscar">
+          <input
+            type="text"
+            name="buscar"
+            placeholder="Busca tu pelicula favorita"
+          />
+          <button>Buscar</button>
+        </form>
+      </div>
+
+      <div class="container-forms">
+        <form class="form" id="form-agregar">
+          <h2>Agregar pelicula</h2>
+          <input
+            value="1"
+            type="text"
+            placeholder="Id de la pelicula"
+            name="idmovie"
+          />
+          <input
+            value="Scary Movie (2026)"
+            type="text"
+            placeholder="title"
+            name="title"
+          />
+          <input
+            value="Comedia"
+            type="text"
+            placeholder="genero"
+            name="genero"
+          />
+          <input type="date" name="year" />
+          <input
+            value="https://images.fandango.com/ImageRenderer/200/0/redesign/static/img/default_poster--dark-mode.png/0/images/masterrepository/Fandango/245093/scarymovie_presale.jpg"
+            type="url"
+            placeholder="Url de la pelicula"
+            name="imagen"
+          />
+
+          <button class="btn" type="submit">Agregar pelicula</button>
+        </form>
+
+        <form class="form" id="form-eliminar">
+          <h2>Eliminar pelicula</h2>
+          <input type="text" placeholder="Id de la pelicula" name="id" />
+
+          <button class="btn" type="submit">Eliminar pelicula</button>
+        </form>
+      </div>
+
+      <div class="container-filtros">
+        <button id="botonFiltro" data-filtro="Terror">Terror</button>
+        <button id="botonFiltro" data-filtro="Comedia">Comedia</button>
+        <button id="botonFiltro" data-filtro="Infantil">Infantil</button>
+        <button id="botonFiltro" data-filtro="Drama">Drama</button>
+        <button id="botonFiltro" data-filtro="Accion">Accion</button>
+        <button id="botonFiltro" data-filtro="Romance">Romance</button>
+        <button id="botonFiltro" data-filtro="Suspenso">Suspenso</button>
+        <button id="botonFiltro" data-filtro="Misterio">Misterio</button>
+        <button id="botonFiltro" data-filtro="Fantasia">Fantasia</button>
+        <button id="botonFiltro" data-filtro="Aventura">Aventura</button>
+        <button id="botonTodo" data-filtro="Todo">Todo</button>
+      </div>
+
+      <section class="container-movies"></section>
+
+      <div class="container-paginacion">
+        <button class="paginacion" id="left">
+          <i class="fa-solid fa-caret-left"></i>
+        </button>
+        <button class="paginacion" id="right">
+          <i class="fa-solid fa-caret-right"></i>
+        </button>
+      </div>
+    </main>
+
+    <template id="templateMovie">
+      <div class="card-movie">
+        <img src="./image/mario.jpg" alt="Pelicula" />
+        <div class="vista">
+          <p>Vista</p>
+        </div>
+        <h2>The Super Mario Galaxy Movie</h2>
+        <div class="add-movie">
+          <i class="fa-solid fa-plus"></i>
+          <p>Añadir pelicula</p>
+        </div>
+      </div>
+    </template>
+
     <script type="module" src="app.js"></script>
   </body>
 </html>
