@@ -623,4 +623,74 @@ localStorage.setItem("frutas", JSON.stringify(frutas));
 const obtenerFrutas = JSON.parse(localStorage.getItem("frutas"));
 ```
 
+### Metodo closets
+
+Sirve para buscar desde arriba en el arbol del dom desde un elemento hasta encontrar el ancestro mas cercano que coincida con un selector CSS
+
+```html
+<div class="card">
+  <div class="content">
+    <button id="btn">Eliminar</button>
+  </div>
+</div>
+```
+
+```js
+const btn = document.getElementById("btn");
+
+btn.addEventListener("click", (e) => {
+  const card = e.target.closest(".card");
+  console.log(card);
+});
+```
+
+### URLSearchParams, window.location.search
+
+Esto sirve para renderizar paginas dinamicas ejemplo tenes que tener dos paginas ejemplo app.html y detalles.html
+
+app.html
+
+```html
+<a href="" class="detalles">Detalles del juego</a>
+```
+
+En api.js
+
+```js
+arrayGames.forEach((item) => {
+  const clone = templateGames.cloneNode(true);
+  const card = clone.querySelector(".card-games");
+  card.querySelector(".div-image img").src = item.thumbnail;
+  card.querySelector(".card-body a").href = item.game_url;
+  card.querySelector(".div-image img").name = item.title;
+  card.id = item.id;
+  card.querySelector(".detalles").href = `detalles.html?id=${item.id}`;
+  card.querySelector(".card-body h2").textContent = item.title;
+  card.querySelector(".card-caracteristicas div .genero").textContent =
+    item.genre;
+  card.querySelector(".card-caracteristicas div .plataforma").textContent =
+    item.platform;
+
+  fragment.appendChild(card);
+});
+```
+
+Cuando apriete una etiqueta a me tiene que llevar a detailles.html
+
+```js
+const param = new URLSearchParams(window.location.search);
+const gameId = param.get("id");
+
+const apiDetaild = async (id) => {
+  try {
+    const res = await fetch(`https://www.freetogame.com/api/game?id=${id}`);
+    const data = await res.json();
+
+    renderDetailGame(data);
+  } catch (error) {
+    console.log(error);
+  }
+};
+```
+
 ---

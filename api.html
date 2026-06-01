@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Api fetch</title>
+    <link rel="stylesheet" href="./api.css" />
+  </head>
+  <body>
+    <main>
+      <div class="container-find">
+        <form action="" id="formFind">
+          <input type="text" placeholder="Busca tu juego..." name="title" />
+          <button type="submit">Buscar</button>
+        </form>
+      </div>
+
+      <div class="container-filtros"></div>
+
+      <div class="container-games"></div>
+
+      <div class="container-pagination">
+        <button class="btn-pagination left">← Anterior</button>
+        <button class="btn-pagination right">Siguiente →</button>
+      </div>
+    </main>
+
+    <template id="template-games">
+      <div class="card-games">
+        <div class="div-image">
+          <img
+            src="https://www.freetogame.com/g/540/thumbnail.jpg"
+            alt="image of game"
+          />
+        </div>
+        <div class="card-body">
+          <h2>Overwatch</h2>
+          <div class="botones">
+            <a href="https://www.freetogame.com/open/overwatch">Ir al juego</a>
+            <a href="" class="detalles">Detalles del juego</a>
+          </div>
+          <div class="card-caracteristicas">
+            <div>
+              <p>Genero:</p>
+              <p class="genero">Shooter</p>
+            </div>
+            <div>
+              <p>Plataforma:</p>
+              <p class="plataforma">PC (Windows)</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template id="template-filtros">
+      <button class="btn-filter">⚙️ Filtros</button>
+    </template>
+
+    <script src="/api.js"></script>
+  </body>
+</html>
